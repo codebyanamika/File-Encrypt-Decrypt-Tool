@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure File Encryptor</title>
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <h1 class="app-title">Secure File Encryptor</h1>
+      <p class="app-subtitle">Private, in-browser encryption with zero uploads.</p>
+
+      <div class="mode-switch" role="tablist" aria-label="Encryption mode">
+        <button id="encryptTab" class="mode-btn active" role="tab" aria-selected="true" data-mode="encrypt">
+          Encrypt
+        </button>
+        <button id="decryptTab" class="mode-btn" role="tab" aria-selected="false" data-mode="decrypt">
+          Decrypt
+        </button>
+      </div>
+
+      <section class="card" aria-live="polite">
+        <label id="dropZone" class="drop-zone" for="fileInput" tabindex="0" role="button" aria-label="Upload file">
+          <input id="fileInput" type="file" class="hidden-input" />
+          <span class="drop-icon" aria-hidden="true">[ + ]</span>
+          <span class="drop-title">Drop file here or click to upload</span>
+          <span id="fileName" class="file-name">No file selected</span>
+          <span id="fileHint" class="file-hint"></span>
+        </label>
+
+        <div class="field-group">
+          <label for="passwordInput" class="field-label">Password</label>
+          <div class="password-row">
+            <input
+              id="passwordInput"
+              class="text-input"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="off"
+              aria-describedby="passwordHelp passwordStrengthText"
+            />
+            <button id="togglePasswordButton" class="toggle-password-btn" type="button" aria-label="Show password">
+              Show
+            </button>
+          </div>
+          <p id="passwordHelp" class="helper-text">Use at least 8 characters. Longer is safer.</p>
+          <div class="strength-wrap" aria-hidden="true">
+            <div id="passwordStrengthBar" class="strength-bar"></div>
+          </div>
+          <p id="passwordStrengthText" class="helper-text">Password strength: Too weak</p>
+        </div>
+
+        <div id="confirmPasswordGroup" class="field-group">
+          <label for="confirmPasswordInput" class="field-label">Confirm Password</label>
+          <input
+            id="confirmPasswordInput"
+            class="text-input"
+            type="password"
+            placeholder="Re-enter password"
+            autocomplete="off"
+            aria-describedby="confirmHelp"
+          />
+          <p id="confirmHelp" class="helper-text">Required before encryption.</p>
+        </div>
+
+        <button id="actionButton" class="action-btn" type="button" disabled>Encrypt File</button>
+        <p id="statusText" class="status-text" aria-live="polite"></p>
+        <p id="resultInfo" class="result-info" aria-live="polite"></p>
+      </section>
+
+      <footer class="app-footer">Built by Anamika Maurya · @codebyanamika · she/her</footer>
+    </main>
+
+    <script src="crypto.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
